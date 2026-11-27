@@ -467,6 +467,11 @@ if (looks_damaged(fairness) || looks_damaged(sports)) {
 show_columns(fairness)
 show_columns(sports)
 
+nrow(sports)
+
+head(fairness)
+head(sports)
+
 
 # PART A · FAIRNESS ==========================================================
 

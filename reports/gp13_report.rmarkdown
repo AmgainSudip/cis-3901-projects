@@ -1,0 +1,367 @@
+---
+title: "Guided Project: Scales and Facets"
+subtitle: "CIS-3901 · Module 13"
+author: "Sudip Amgain"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: false
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+<!--
+::: {.callout-important}
+## Edit the code in the script. The report and the slides only read it.
+
+The code lives in `scripts/gp13_scales_facets.R`. Your words (findings,
+headlines, limits) live in the report and the slides. Keep the code chunks
+here empty: on render, each one runs the script's code, so code typed into
+them is ignored. Fix the code in the script.
+:::
+-->
+
+```{r}
+#| label: project-root
+#| include: false
+# The report runs from reports/; this makes the code run from the project
+# folder, so the script's paths (data/...) work here too.
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r}
+#| label: read-script
+#| include: false
+# All the code lives in the script. Each empty chunk below takes the code
+# with that "## ---- name ----" label there, and shows it with its output.
+knitr::read_chunk("scripts/gp13_scales_facets.R")
+```
+
+```{r}
+#| label: setup
+#| include: false
+```
+
+```{r}
+#| label: helpers
+#| include: false
+```
+
+<!--
+How to use this template
+- Replace every line that starts with "WRITE:" with your own sentences.
+- Replace "Your Name" above (a first name or initials is fine: this page is
+  public).
+- Replace each fig-alt with one sentence describing what YOUR plot shows.
+- Change code only in the script, never here: code typed into a chunk here
+  is ignored on render (the chunk runs the script's code).
+- Render, then commit and push (Guided Project page).
+- Draft: tasks 0-5 with your WRITE answers. Final: revise with Module 14's
+  ideas and fill in the Revision log near the end.
+-->
+
+## My data
+The Fairness section uses an Adult income dataset with 5,000 observations. The plots examine income, sex, race, capital gains, and weekly working hours.
+
+```{r}
+#| label: data
+#| echo: true
+```
+
+## Part A · Fairness
+
+### A0 · See it update
+
+```{r}
+#| label: fig-a0
+#| ref.label: a0
+#| echo: true
+#| fig-cap: "My first plot: a count of one of my Fairness columns."
+#| fig-alt: "Bar chart showing the number of adults in each category of the selected Fairness dataset column."
+```
+
+```{r}
+#| label: a0-check
+#| include: false
+```
+
+I changed the plot title and checked that the updated title appeared in both the report and slides.
+
+### A1 · Label it
+
+```{r}
+#| label: fig-a1
+#| ref.label: a1
+#| echo: true
+#| fig-cap: "Share of each group with the outcome, labeled for a reader."
+#| fig-alt: "Horizontal stacked bar chart comparing income groups by sex."
+```
+
+```{r}
+#| label: a1-check
+#| include: false
+```
+
+The legend title was the label I changed most because the original TRUE and FALSE values were not very descriptive. I changed it to "Income above $50K" to make the outcome clearer. I also added a descriptive title and percentage axis labels. A reader can understand the comparison without needing additional explanations.
+
+### A2 · Choose a scale
+
+```{r}
+#| label: fig-a2
+#| ref.label: a2
+#| echo: true
+#| fig-cap: "My scale choice."
+#| fig-alt: "Histogram showing positive capital gains on a logarithmic scale."
+```
+
+```{r}
+#| label: a2-check
+#| include: false
+```
+
+I used a logarithmic scale because capital gains are highly right-skewed. It makes smaller positive values easier to examine alongside larger values. I excluded 4,563 zero or negative values because they cannot be displayed on a logarithmic scale.
+
+### A3 · Facet it: fixed or free
+
+```{r}
+#| label: fig-a3
+#| ref.label: a3
+#| echo: true
+#| fig-cap: "The same rates in panels: fixed and free y-axes."
+#| fig-subcap: ["Fixed", "Free"]
+#| fig-alt: "Faceted column charts comparing income percentages by sex and race, with fixed and free scales."
+#| layout: [[1, 1]]
+```
+
+```{r}
+#| label: a3-chosen
+#| include: false
+```
+
+```{r}
+#| label: tbl-a3
+#| tbl-cap: "Each group's n and rate, by panel."
+#| echo: false
+knitr::kable(a3_rates, digits = 3)
+```
+
+```{r}
+#| label: a3-check
+#| include: false
+```
+
+I chose fixed scales because using the same percentage range makes comparisons between race groups easier. Males had a higher percentage earning above $50,000 in every race group. Some groups had small sample sizes, such as Other (42 people) and American Indian-Eskimo (47 people).
+
+### A4 · Compared to what?
+
+```{r}
+#| label: fig-a4
+#| ref.label: a4
+#| echo: true
+#| fig-cap: "Two groups: individual values and resampled means, same axes."
+#| fig-alt: "Faceted jitter plots comparing individual and resampled weekly working hours by sex."
+```
+
+```{r}
+#| label: a4-check
+#| include: false
+```
+
+The individual values overlap considerably, meaning both groups have a wide range of working hours. However, the resampled group means are clearly separated, with males having a higher average weekly working time around 40 hours. This shows that individual differences can overlap even when group averages are different.
+
+### A5 · Color for every reader
+
+```{r}
+#| label: fig-a5
+#| ref.label: [a5, a5-simulated]
+#| echo: true
+#| fig-cap: "My colors, with a second cue, and how a reader with red-green color blindness might see them."
+#| fig-subcap: ["My plot", "Red-green (deuteranopia), simulated"]
+#| fig-alt:
+#|   - "Bar chart showing adult counts by sex, including color vision simulations"
+#|   - "The same plot in the colors a reader with red-green color blindness (deuteranopia) might see."
+#| layout-ncol: 2
+```
+
+```{r}
+#| label: a5-colors
+#| echo: true
+```
+
+```{r}
+#| label: fig-a5-views
+#| ref.label: a5-other-views
+#| echo: true
+#| fig-cap: "The other two simulated views."
+#| fig-subcap: ["Red-green (protanopia), simulated", "Blue-yellow (approximate), simulated"]
+#| fig-alt:
+#|   - "The same plot in the colors a reader with red-green color blindness (protanopia) might see."
+#|   - "The same plot in the colors a reader with blue-yellow color blindness might see (an approximation)."
+#| layout-ncol: 2
+```
+
+```{r}
+#| label: a5-check
+#| include: false
+```
+
+I colored the plot by sex to distinguish female and male adults. All three color vision simulations passed the color check, and the categories remained distinguishable in the simulated views.
+
+## Part B · Sports
+
+### B1 · Label it
+
+```{r}
+#| label: fig-b1
+#| ref.label: b1
+#| echo: true
+#| fig-cap: "My Sports plot, labeled for a reader."
+#| fig-alt: "Horizontal stacked bar chart comparing match duration groups by court surface."
+```
+
+```{r}
+#| label: b1-check
+#| include: false
+```
+
+I changed the x-axis label the most because the plot shows percentages rather than raw counts. I labeled it "Share of matches (%)" to make that clear. The title, subtitle, and legend also explain what is being compared, so a reader can understand the plot without additional explanation.
+
+### B2 · Choose a scale
+
+```{r}
+#| label: fig-b2
+#| ref.label: b2
+#| echo: true
+#| fig-cap: "My scale choice."
+#| fig-alt: "Histogram showing winner rankings on a logarithmic scale."
+```
+
+```{r}
+#| label: b2-check
+#| include: false
+```
+
+I used a logarithmic scale because winner rankings are right-skewed. It makes the distribution easier to examine by showing smaller and larger rankings together. Five observations with missing rankings were removed, while no zero or negative values needed to be excluded.
+
+### B3 · Facet it: fixed or free
+
+```{r}
+#| label: fig-b3
+#| ref.label: b3
+#| echo: true
+#| fig-cap: "The same plot in panels: fixed and free y-axes."
+#| fig-subcap: ["Fixed", "Free"]
+#| fig-alt: "Faceted column charts comparing long-match percentages by court surface and year, with fixed and free scales."
+#| layout: [[1, 1]]
+```
+
+```{r}
+#| label: b3-check
+#| include: false
+```
+
+I chose fixed scales because they allow readers to compare match percentages across years using the same y-axis range. This makes differences easier to compare, but smaller changes may be harder to notice. The smallest panels were 2020 and 2022, with 381 matches each. Hard courts had the highest percentage of long matches in 2018, 2019, and 2022, while Clay had the highest in 2020 and 2021. These are differences in the data, not evidence of causes.
+
+### B4 · Compared to what?
+
+```{r}
+#| label: fig-b4
+#| ref.label: b4
+#| echo: true
+#| fig-cap: "Two groups: individual values and resampled means, same axes."
+#| fig-alt: "Faceted jitter plots comparing individual and resampled match durations on Hard and Clay courts."
+```
+
+```{r}
+#| label: b4-check
+#| include: false
+```
+
+The individual values overlap considerably, meaning Clay and Hard court matches can have similar durations, with plenty of variation within each surface. The resampled means are also very close, showing that the average match durations for the two surfaces are nearly the same, even though individual match lengths vary widely.
+
+### B5 · Color for every reader
+
+```{r}
+#| label: fig-b5
+#| ref.label: [b5, b5-simulated]
+#| echo: true
+#| fig-cap: "My colors, with a second cue, and how a reader with red-green color blindness might see them."
+#| fig-subcap: ["My plot", "Red-green (deuteranopia), simulated"]
+#| fig-alt:
+#|   - "Bar chart showing match counts by court surface, including color vision simulations."
+#|   - "The same plot in the colors a reader with red-green color blindness (deuteranopia) might see."
+#| layout-ncol: 2
+```
+
+```{r}
+#| label: b5-colors
+#| echo: true
+```
+
+```{r}
+#| label: fig-b5-views
+#| ref.label: b5-other-views
+#| echo: true
+#| fig-cap: "The other two simulated views."
+#| fig-subcap: ["Red-green (protanopia), simulated", "Blue-yellow (approximate), simulated"]
+#| fig-alt:
+#|   - "The same plot in the colors a reader with red-green color blindness (protanopia) might see."
+#|   - "The same plot in the colors a reader with blue-yellow color blindness might see (an approximation)."
+#| layout-ncol: 2
+```
+
+```{r}
+#| label: b5-check
+#| include: false
+```
+
+I colored by the surface column to distinguish Clay, Grass, and Hard courts. I used the Viridis color scale because it provides distinguishable colors. My plot passed the color check without needing to change the categories. In all three simulated views, the categories remain distinguishable.
+
+## One thing I tried in my slides, and why
+I used a finding-based headline instead of a general topic title: “Males had a higher percentage of adults earning above $50,000 in every race group.” This tells the audience the main finding before they look at the chart and makes the comparison easier to follow.
+
+## Revision log
+
+<!-- Leave this empty for the draft; the page renders with it empty. -->
+
+Fill this in for the final: three to five changes to your report or slides.
+For each: what changed, why, and which idea from Module 14 it uses.
+
+| Change | Why | Module 14 idea |
+|---|---|---|
+| Added a caption to the Adult graph explaining it.| Makes graph easier to understand.| P4|
+| Added a caption to the Sport graph explaining it.| Makes graph easier to understand| P4|
+| Added a "Why it matters" section to Adult slides.| Makes us think about other factors related to income.| P1|
+| Added a "Why it matters" section to Sport slides.| Makes us think about other factors related to match duration.| P1|
+| Specified the 133 missing values| Tells the limitation about the data.| P1|
+
+
+
+## Checks
+
+```{r}
+#| label: checks-table
+#| include: false
+```
+
+```{r}
+#| label: tbl-checks
+#| tbl-cap: "Every task's check, at the time this page was rendered."
+#| echo: false
+knitr::kable(checks_table)
+```
+
+## AI use
+I used ChatGPT to understand R code.
+
+## References
+Becker, B., & Kohavi, R. (1996). Adult [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20
+
+Fairlearn. (n.d.). Adult Census dataset. https://fairlearn.org/v0.15/user_guide/datasets/adult_data.html
+
+Yurko, R. (2023, May 24). WTA Grand Slam matches. SCORE Sports Data Repository. https://data.scorenetwork.org/tennis/wta-grand-slam-matches.html
+
