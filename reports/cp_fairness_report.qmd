@@ -1,7 +1,7 @@
 ---
 title: "Challenge Project: Fairness Data"
 subtitle: "CIS-3901 · Challenge Project"
-author: "Your Name"
+author: "Sudip Amgain"
 date: today
 format:
   html:
@@ -49,34 +49,21 @@ knitr::read_chunk("scripts/cp_fairness.R")
 #| include: false
 ```
 
-<!--
-How to use this template
-- Replace every line that starts with "WRITE:" with your own sentences.
-- Replace "Your Name" above (a first name or initials is fine: this page is
-  public).
-- Replace each fig-alt with one sentence on what the reader should see in
-  YOUR figure.
-- Change code only in the script, never here: code typed into a chunk here
-  is ignored on render (the chunk runs the script's code).
-- Render, then commit and push (project page).
--->
-
 ## Questions
-
-WRITE: your two or three questions, one sentence each, naming the outcome
-and the groups compared.
-
-1. WRITE:
-2. WRITE:
+1. How does the share of people earning over $50K change across education levels?
+2. How do men and women differ in weekly working hours?
+3. How does the share earning over $50K differ by sex within each race group?
 
 ### Changes from my approved proposal
 
-WRITE: one line for each change, and why; or "None".
+- Q1: I focused on the percentage earning over $50K. I kept the 100% stacked bar chart and flipped it to make the education labels easier to read.
+- Q2: I replaced the boxplots with side-by-side bars showing the percentage of men and women in each working-hour range. This makes it easier to compare their working hours.
+- Q3: I changed the panels from men and women to the five race groups, with men and women shown as separate bars. This makes it easier to compare the two sexes within each race group.
 
 ## Data
 
-WRITE: where the data come from (cite them in Sources), what one row is,
-and how many rows.
+The data come from the Adult (Census Income) dataset (Becker & Kohavi, 1996), accessed through Fairlearn. The dataset is based on 1994 U.S. Census records. Each row represents one person. My file contains 5,000 people.
+
 
 ```{r}
 #| label: data
@@ -88,7 +75,8 @@ and how many rows.
 #| label: move1
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: It creates a TRUE/FALSE variable to identify whether someone earns over $50K. It also sets the order of the two income categories in the graph. This helps me compare income percentages across education, race, and sex groups.
+
 
 ### Data move 2
 
@@ -98,7 +86,8 @@ What it does and why my question needs it: WRITE:
 #| label: move2
 ```
 
-What it does and why my question needs it: WRITE:
+
+What it does and why my question needs it: It groups weekly working hours into five ranges and adds the total sample size for each sex group. This helps me compare the working-hour patterns of men and women.
 
 ### Data move 3
 
@@ -106,7 +95,7 @@ What it does and why my question needs it: WRITE:
 #| label: move3
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: It adds the total sample size for each race group to its panel label. This helps readers see how many people are in each race group when comparing men and women.
 
 ```{r}
 #| label: prepared
@@ -115,66 +104,57 @@ What it does and why my question needs it: WRITE:
 
 ## Figures
 
-### WRITE: Figure 1 headline (the finding, in one sentence)
+### The share earning over $50K generally rises with education
 
 ```{r}
 #| label: fig1
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Horizontal bars show the share earning over $50K rising from almost none at Preschool to about 70% or more at Doctorate and Prof-school."
 ```
 
-Grammar line: WRITE:
+Grammar line: The data show the number of people in each education and income group. Education level determines the position of the bars, and income category determines the fill color. The bars are stacked to show the percentage within each education level, with a percentage scale and flipped coordinates.
 
-What it shows: WRITE:
+What it shows: The share over $50K is under 10% up to 12th grade, about 16% for
+HS-grad, about 38% for Bachelors, and about 70% or more for Prof-school and
+Doctorate. It is not perfectly steady (Doctorate is a bit lower than
+Prof-school).
 
-### WRITE: Figure 2 headline
+### Men are more likely than women to work over 40 hours per week
 
 ```{r}
 #| label: fig2
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Paired bars show most men and women work 21 to 40 hours, but men are higher in the 41 to 60 hour range and women are higher in the 20 or less range."
 ```
 
-Grammar line: WRITE:
+Grammar line: Data are weekly working-hour ranges by sex. Working-hour ranges determine the horizontal position, percentages within each sex group determine the bar heights, and sex determines the fill color. Side-by-side bars make it easier to compare men and women, with direct labels showing the percentages.
 
-What it shows: WRITE:
+What it shows: About 34% of men work over 40 hours, compared with about 17% of
+women. Women are more likely to work 20 hours or less (16% vs. 7%). Most people
+of both sexes work 21-40 hours.
 
-### WRITE: Figure 3 headline
+### The percentage of men earning over $50K is higher than the percentage of women in every race group
 
 ```{r}
 #| label: fig3
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Five small panels, one per race group, each show a taller bar for men than for women in the share earning over $50K."
 ```
 
-Grammar line: WRITE:
+Grammar line: Data are weekly working-hour ranges by sex. Working-hour ranges determine the horizontal position, percentages within each sex group determine the bar heights, and sex determines the fill color. Side-by-side bars make it easier to compare men and women, with direct labels showing the percentages.
 
-What it shows: WRITE:
-
-### WRITE: Figure 4 headline
-
-<!-- Figure 4 is optional: delete this section if you don't use it. -->
-
-```{r}
-#| label: fig4
-#| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
-```
-
-Grammar line: WRITE:
-
-What it shows: WRITE:
+What it shows: In every race group, the share earning over $50K is higher for
+men. For White people it is 32% for men and 12% for women. For Asian-Pac-Islander
+people it is 34% and 13%. For Black people it is 18% and 6%.
 
 ## Integrity audit
 
-<!-- One row per final figure: at least two of the 14 codes (project page,
-Reference), one fix you made, and why. -->
-
 | Figure | Codes it meets (at least two) | One fix I made | Why |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 1 | I2, I4, I6 | Added each education group's sample size to its label | Readers can see that groups like Preschool (n = 6) are tiny |
+| 2 | I2, I4, D3, D4 | Used percent within each sex, with n in the legend, and labeled each bar with its sex | Men outnumber women about 2 to 1, so counts would mislead, and the labels mean color is not the only cue |
+| 3 | I2, I4, I6, D3 | Added a percent label above each bar | The earlier version had no labels, so readers had to guess values |
+
 
 ### Color check
 
@@ -190,47 +170,45 @@ final version: change fig1 in ref.label below to the figure it matches. -->
 
 ```{r}
 #| label: before-and-after
-#| ref.label: [fig_before, fig1]
+#| ref.label: [fig_before, fig3]
 #| echo: false
 #| layout-ncol: 2
 #| fig-alt:
-#|   - "WRITE: one sentence on the earlier version"
-#|   - "WRITE: one sentence on the final version"
+#|   - "Earlier version: five panels of bars for men and women by race, with no percent labels on the bars."
+#|   - "Final version: the same five panels, now with a percent label above every bar."
 ```
 
-How the change alters what a reader sees: WRITE:
-
-## Path B (only if you chose it)
-
-<!-- Path A? Delete this section. -->
-
-```{r}
-#| label: pathb
-#| echo: false
-```
-
-How my new tool fits the grammar of graphics: WRITE:
+How the change alters what a reader sees: The final version puts the exact
+percent above each bar, so readers can compare values (like 32% vs. 12%)
+without estimating from the axis.
 
 ## Limits
 
-WRITE: differences, not causes; small groups (with their n); what the data
-can't tell us.
+These figures show differences, not causes. They do not explain why the gaps
+exist. Some groups are small: Other (n = 42), Amer-Indian-Eskimo (n = 47), and
+education levels such as Preschool (n = 6) and 1st-4th (n = 22). Percentages
+for these groups can change a lot with just a few people. The "Over 80 hours"
+group is also tiny. The data also cannot tell us job type, age, or location,
+which could affect income and hours. The data are a sample from older US
+Census records, so they may not match today.
+
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the reader.
+These results show that income and working hours can differ between groups. When people use data to make decisions, they should check whether these differences are also affecting certain groups. Otherwise, a model could learn these existing patterns and repeat them.
 
 ## Sources
 
-WRITE: APA references for your dataset (Fairlearn and the original source)
-and for any new package (Path B).
+Becker, B., & Kohavi, R. (1996). *Adult* [Dataset]. UCI Machine Learning
+Repository. https://doi.org/10.24432/C5XW20. Accessed through Fairlearn
+(fetch_adult).
+
+Fairlearn. (n.d.). Adult Census dataset. https://fairlearn.org/v0.15/user_guide/datasets/adult_data.html
 
 ## Acknowledgments
 
-WRITE: people who helped (a classmate, a tutor), or "None".
+None
 
 ## AI use
 
-WRITE: one public line only: "AI use: I used [tool] to [what for]." or
-"AI use: none." (Your AI log and conversations go in Blackboard, never
-here: project page.)
+I used ChatGPT to revise my figure plans and to revise my code.

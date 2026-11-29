@@ -375,7 +375,7 @@
     "href": "presentations/gp13_slides.html#male-adults-had-a-higher-percentage-earning-above-50000-in-every-race-group",
     "title": "Income Patterns and Match Statistics: Adult and WTA Tennis Data",
     "section": "Male adults had a higher percentage earning above $50,000 in every race group",
-    "text": "Male adults had a higher percentage earning above $50,000 in every race group\n\n\n\nFigure 1: Each panel compares the percentage of female and male adults earning above $50,000 within a race group."
+    "text": "Male adults had a higher percentage earning above $50,000 in every race group\n\n\n\n\n\n\n\n\n\nFigure 1: Each panel compares the percentage of female and male adults earning above $50,000 within a race group."
   },
   {
     "objectID": "presentations/gp13_slides.html#question-wta-sports-dataset",
@@ -452,14 +452,14 @@
     "href": "presentations/gp13_slides.html#hard-courts-had-the-highest-percentage-of-long-matches-in-three-of-five-years",
     "title": "Income Patterns and Match Statistics: Adult and WTA Tennis Data",
     "section": "Hard courts had the highest percentage of long matches in three of five years",
-    "text": "Hard courts had the highest percentage of long matches in three of five years\n\n\nFigure 2: Each panel compares the percentage of long matches across court surfaces in one year."
+    "text": "Hard courts had the highest percentage of long matches in three of five years\n\n\n\n\n\n\n\n\nFigure 2: Each panel compares the percentage of long matches across court surfaces in one year."
   },
   {
     "objectID": "presentations/gp13_slides.html#question-fairness-adult-dataset",
     "href": "presentations/gp13_slides.html#question-fairness-adult-dataset",
     "title": "Income Patterns and Match Statistics: Adult and WTA Tennis Data",
-    "section": "Question: Fairness Adult dataset",
-    "text": "Question: Fairness Adult dataset\n\nHow does the percentage of adults earning above $50,000 differ between female and male adults across race groups?"
+    "section": "",
+    "text": "How does the percentage of adults earning above $50,000 differ between female and male adults across race groups?"
   },
   {
     "objectID": "presentations/gp13_slides.html#data-adult-dataset",
@@ -481,5 +481,306 @@
     "title": "Income Patterns and Match Statistics: Adult and WTA Tennis Data",
     "section": "Why it matters",
     "text": "Why it matters\nThese patterns raise further questions about why match duration varies across surfaces and years. Player matchups and tournament conditions could be interesting factors to explore in a future analysis."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#questions",
+    "href": "presentations/cp_fairness_slides.html#questions",
+    "title": "How Education, Sex, and Race Relate to Income and Work Hours",
+    "section": "Questions",
+    "text": "Questions\n\nHow does income vary with education level?\nHow do weekly working hours vary between men and women?\nDoes the proportion earning over $50K vary across races and between sexes?"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#data",
+    "href": "presentations/cp_fairness_slides.html#data",
+    "title": "How Education, Sex, and Race Relate to Income and Work Hours",
+    "section": "Data",
+    "text": "Data\n\nI used the Adult dataset, which is based on 1994 U.S. Census records.\nEach row represents one person.\nMy dataset contains 5,000 people.\nFor my analysis, I grouped weekly working hours into ranges and organized the data by sex and race to compare the different groups."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#the-share-earning-over-50k-generally-rises-with-education",
+    "href": "presentations/cp_fairness_slides.html#the-share-earning-over-50k-generally-rises-with-education",
+    "title": "How Education, Sex, and Race Relate to Income and Work Hours",
+    "section": "The share earning over $50K generally rises with education",
+    "text": "The share earning over $50K generally rises with education"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#men-are-more-likely-than-women-to-work-over-40-hours-per-week",
+    "href": "presentations/cp_fairness_slides.html#men-are-more-likely-than-women-to-work-over-40-hours-per-week",
+    "title": "How Education, Sex, and Race Relate to Income and Work Hours",
+    "section": "Men are more likely than women to work over 40 hours per week",
+    "text": "Men are more likely than women to work over 40 hours per week"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#the-percentage-of-men-earning-over-50k-is-higher-than-the-percentage-of-women-in-every-race-group",
+    "href": "presentations/cp_fairness_slides.html#the-percentage-of-men-earning-over-50k-is-higher-than-the-percentage-of-women-in-every-race-group",
+    "title": "How Education, Sex, and Race Relate to Income and Work Hours",
+    "section": "The percentage of men earning over $50K is higher than the percentage of women in every race group",
+    "text": "The percentage of men earning over $50K is higher than the percentage of women in every race group"
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
+    "href": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
+    "title": "How Education, Sex, and Race Relate to Income and Work Hours",
+    "section": "What it shows, and its limits",
+    "text": "What it shows, and its limits\n\n\nThese figures show differences, not causes. They do not explain why the income and working-hour gaps exist.\nSome groups are small: Preschool (n = 6), 1st-4th (n = 22), Other race (n = 42), and Amer-Indian-Eskimo (n = 47). In the race comparison, the Other group includes only 16 women and 26 men. The Amer-Indian-Eskimo group includes 18 women and 29 men. Percentages in these groups can change considerably with just a few people.\nThe dataset includes other variables, such as age, workclass, occupation, and native country, but these figures do not account for their effects.\nThe data come from older Census records, so the patterns may not represent today’s workforce."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#why-it-matters",
+    "href": "presentations/cp_fairness_slides.html#why-it-matters",
+    "title": "How Education, Sex, and Race Relate to Income and Work Hours",
+    "section": "Why it matters",
+    "text": "Why it matters\nThese results show that income and working hours can differ between groups. When people use data to make decisions, they should check whether these differences are also affecting certain groups. Otherwise, a model could learn these existing patterns and repeat them."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#sources-and-ai-use",
+    "href": "presentations/cp_fairness_slides.html#sources-and-ai-use",
+    "title": "How Education, Sex, and Race Relate to Income and Work Hours",
+    "section": "Sources and AI use",
+    "text": "Sources and AI use\n\n\nBecker, B., & Kohavi, R. (1996). Adult [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20\nFairlearn. (n.d.). Adult Census dataset. https://fairlearn.org/v0.15/user_guide/datasets/adult_data.html\nAI use: I used ChatGPT to revise my figure plans and to revise my code."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html",
+    "href": "reports/cp_fairness_report.html",
+    "title": "Challenge Project: Fairness Data",
+    "section": "",
+    "text": "ImportantEdit the code in the script. The report and the slides only read it.\n\n\n\nThe code lives in scripts/cp_fairness.R. Your words (questions, findings, limits) live in the report and the slides. Keep the code chunks here empty: on render, each one runs the script’s code, so code typed into them is ignored. Fix the code in the script."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#questions",
+    "href": "reports/cp_fairness_report.html#questions",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Questions",
+    "text": "Questions\n\nHow does the share of people earning over $50K change across education levels?\nHow do men and women differ in weekly working hours?\nHow does the share earning over $50K differ by sex within each race group?\n\n\nChanges from my approved proposal\n\nQ1: I focused on the percentage earning over $50K. I kept the 100% stacked bar chart and flipped it to make the education labels easier to read.\nQ2: I replaced the boxplots with side-by-side bars showing the percentage of men and women in each working-hour range. This makes it easier to compare their working hours.\nQ3: I changed the panels from men and women to the five race groups, with men and women shown as separate bars. This makes it easier to compare the two sexes within each race group."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#data",
+    "href": "reports/cp_fairness_report.html#data",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Data",
+    "text": "Data\nThe data come from the Adult (Census Income) dataset (Becker & Kohavi, 1996), accessed through Fairlearn. The dataset is based on 1994 U.S. Census records. Each row represents one person. My file contains 5,000 people.\n\nput_in_place(\"fairness.csv\")\n\nfairness &lt;- read_csv(\"data/fairness.csv\", show_col_types = FALSE)\n\nif (looks_damaged(fairness)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Your data describe people by sensitive attributes: describe groups\n# respectfully, and show small groups with their n.\nshow_columns(fairness)\n\n# A tibble: 15 × 4\n   column         type      values missing\n   &lt;chr&gt;          &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 person_id      numeric     5000       0\n 2 age            numeric       70       0\n 3 workclass      character      8     290\n 4 education      character     16       0\n 5 education_num  numeric       16       0\n 6 marital_status character      7       0\n 7 occupation     character     15     290\n 8 relationship   character      6       0\n 9 race           character      5       0\n10 sex            character      2       0\n11 capital_gain   numeric       80       0\n12 capital_loss   numeric       62       0\n13 hours_per_week numeric       77       0\n14 native_country character     41      93\n15 income         character      2       0\n\n\n\nData move 1\n\n# Why my question needs this:\n# Q1 compares income categories across education levels.\n# Q3 calculates the proportion earning above $50K within each race and sex group.\n\nmove1 &lt;- fairness %&gt;%\n  mutate(\n    has_outcome = income == \"&gt;50K\",\n    income_group = factor(\n      if_else(has_outcome, \"Over $50K\", \"$50K or less\"),\n      levels = c(\"$50K or less\", \"Over $50K\")\n    )\n  )\n\nshow_change(fairness, move1, group = education)\n\nRows: 5,000 -&gt; 5,000\n# A tibble: 16 × 4\n   education    before after change\n   &lt;chr&gt;         &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n 1 10th            135   135      0\n 2 11th            168   168      0\n 3 12th             70    70      0\n 4 1st-4th          22    22      0\n 5 5th-6th          59    59      0\n 6 7th-8th          82    82      0\n 7 9th              75    75      0\n 8 Assoc-acdm      166   166      0\n 9 Assoc-voc       220   220      0\n10 Bachelors       858   858      0\n11 Doctorate        61    61      0\n12 HS-grad        1621  1621      0\n13 Masters         266   266      0\n14 Preschool         6     6      0\n15 Prof-school      92    92      0\n16 Some-college   1099  1099      0\n\n\nWhat it does and why my question needs it: It creates a TRUE/FALSE variable to identify whether someone earns over $50K. It also sets the order of the two income categories in the graph. This helps me compare income percentages across education, race, and sex groups.\n\n\nData move 2\n\n\n# Why my question needs this:\n# Q2 compares the percentage of men and women within different\n# weekly working-hour ranges. The sample sizes are included in the labels.\n\nmove2 &lt;- move1 %&gt;%\n  add_count(sex, name = \"sex_n\") %&gt;%\n  mutate(\n    sex_label = paste0(sex, \" (n = \", scales::comma(sex_n), \")\"),\n    hours_group = cut(\n      hours_per_week,\n      breaks = c(-Inf, 20, 40, 60, 80, Inf),\n      labels = c(\"20 or less\", \"21-40\", \"41-60\", \"61-80\", \"Over 80\")\n    )\n  )\n\nshow_change(move1, move2, group = sex)\n\nRows: 5,000 -&gt; 5,000\n# A tibble: 2 × 4\n  sex    before after change\n  &lt;chr&gt;   &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 Female   1657  1657      0\n2 Male     3343  3343      0\n\n\nWhat it does and why my question needs it: It groups weekly working hours into five ranges and adds the total sample size for each sex group. This helps me compare the working-hour patterns of men and women.\n\n\nData move 3\n\n# Why my question needs this:\n# Q3 compares income percentages across race groups and sex.\n# The race panels include the total sample size for each race.\n\nmove3 &lt;- move2 %&gt;%\n  mutate(panel = race) %&gt;%\n  add_count(panel, name = \"panel_n\") %&gt;%\n  mutate(\n    panel = paste0(panel, \" (n = \", scales::comma(panel_n), \")\")\n  )\n\nshow_change(move2, move3, group = race)\n\nRows: 5,000 -&gt; 5,000\n# A tibble: 5 × 4\n  race               before after change\n  &lt;chr&gt;               &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 Amer-Indian-Eskimo     47    47      0\n2 Asian-Pac-Islander    156   156      0\n3 Black                 479   479      0\n4 Other                  42    42      0\n5 White                4276  4276      0\n\n\nWhat it does and why my question needs it: It adds the total sample size for each race group to its panel label. This helps readers see how many people are in each race group when comparing men and women."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#figures",
+    "href": "reports/cp_fairness_report.html#figures",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Figures",
+    "text": "Figures\n\nThe share earning over $50K generally rises with education\n\n\n\n\n\n\n\n\n\nGrammar line: The data show the number of people in each education and income group. Education level determines the position of the bars, and income category determines the fill color. The bars are stacked to show the percentage within each education level, with a percentage scale and flipped coordinates.\nWhat it shows: The share over $50K is under 10% up to 12th grade, about 16% for HS-grad, about 38% for Bachelors, and about 70% or more for Prof-school and Doctorate. It is not perfectly steady (Doctorate is a bit lower than Prof-school).\n\n\nMen are more likely than women to work over 40 hours per week\n\n\n\n\n\n\n\n\n\nGrammar line: Data are weekly working-hour ranges by sex. Working-hour ranges determine the horizontal position, percentages within each sex group determine the bar heights, and sex determines the fill color. Side-by-side bars make it easier to compare men and women, with direct labels showing the percentages.\nWhat it shows: About 34% of men work over 40 hours, compared with about 17% of women. Women are more likely to work 20 hours or less (16% vs. 7%). Most people of both sexes work 21-40 hours.\n\n\nThe percentage of men earning over $50K is higher than the percentage of women in every race group\n\n\n\n\n\n\n\n\n\nGrammar line: Data are weekly working-hour ranges by sex. Working-hour ranges determine the horizontal position, percentages within each sex group determine the bar heights, and sex determines the fill color. Side-by-side bars make it easier to compare men and women, with direct labels showing the percentages.\nWhat it shows: In every race group, the share earning over $50K is higher for men. For White people it is 32% for men and 12% for women. For Asian-Pac-Islander people it is 34% and 13%. For Black people it is 18% and 6%."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#integrity-audit",
+    "href": "reports/cp_fairness_report.html#integrity-audit",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Integrity audit",
+    "text": "Integrity audit\n\n\n\n\n\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\n1\nI2, I4, I6\nAdded each education group’s sample size to its label\nReaders can see that groups like Preschool (n = 6) are tiny\n\n\n2\nI2, I4, D3, D4\nUsed percent within each sex, with n in the legend, and labeled each bar with its sex\nMen outnumber women about 2 to 1, so counts would mislead, and the labels mean color is not the only cue\n\n\n3\nI2, I4, I6, D3\nAdded a percent label above each bar\nThe earlier version had no labels, so readers had to guess values\n\n\n\n\nColor check\n\n\n\nfig1: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 99.5 Yes        \n2 Red-green (protanopia)                  119.  Yes        \n3 Blue-yellow (approximate)                81.3 Yes        \n\nfig2: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 99.5 Yes        \n2 Red-green (protanopia)                  119.  Yes        \n3 Blue-yellow (approximate)                81.3 Yes        \n\n\n\n\nBefore and after\n\n\n\n\n\n\n\n\n\n\n\nHow the change alters what a reader sees: The final version puts the exact percent above each bar, so readers can compare values (like 32% vs. 12%) without estimating from the axis."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#limits",
+    "href": "reports/cp_fairness_report.html#limits",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Limits",
+    "text": "Limits\nThese figures show differences, not causes. They do not explain why the gaps exist. Some groups are small: Other (n = 42), Amer-Indian-Eskimo (n = 47), and education levels such as Preschool (n = 6) and 1st-4th (n = 22). Percentages for these groups can change a lot with just a few people. The “Over 80 hours” group is also tiny. The data also cannot tell us job type, age, or location, which could affect income and hours. The data are a sample from older US Census records, so they may not match today."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#why-it-matters",
+    "href": "reports/cp_fairness_report.html#why-it-matters",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Why it matters",
+    "text": "Why it matters\nThese results show that income and working hours can differ between groups. When people use data to make decisions, they should check whether these differences are also affecting certain groups. Otherwise, a model could learn these existing patterns and repeat them."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#sources",
+    "href": "reports/cp_fairness_report.html#sources",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Sources",
+    "text": "Sources\nBecker, B., & Kohavi, R. (1996). Adult [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5XW20. Accessed through Fairlearn (fetch_adult).\nFairlearn. (n.d.). Adult Census dataset. https://fairlearn.org/v0.15/user_guide/datasets/adult_data.html"
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#acknowledgments",
+    "href": "reports/cp_fairness_report.html#acknowledgments",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nNone"
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#ai-use",
+    "href": "reports/cp_fairness_report.html#ai-use",
+    "title": "Challenge Project: Fairness Data",
+    "section": "AI use",
+    "text": "AI use\nI used ChatGPT to revise my figure plans and to revise my code."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html",
+    "href": "presentations/cp_sports_slides.html",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "",
+    "text": "How does match duration differ across hard, clay, and grass courts?\nDo match winners serve more aces than losers?\nAre match winners generally younger than the players they defeat?"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#questions",
+    "href": "presentations/cp_sports_slides.html#questions",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "Questions",
+    "text": "Questions\n\n\nHow does match duration differ across hard, clay, and grass courts?\nDo match winners serve more aces than losers?\nAre match winners generally younger than the players they defeat?"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#data",
+    "href": "presentations/cp_sports_slides.html#data",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "Data",
+    "text": "Data\n\n\nWTA Grand Slam matches, from the SCORE Sports Data Repository\nOne row is one women’s Grand Slam match\nMy file has 2,413 rows; after my data moves, 2,413\nI made duration ranges, an ace result, and an age difference\nMatches with no usable value are left out of that figure only: 137 for duration, 11 for aces"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#write-finding-1-headline",
+    "href": "presentations/cp_sports_slides.html#write-finding-1-headline",
+    "title": "WRITE: your title",
+    "section": "WRITE: finding 1 headline",
+    "text": "WRITE: finding 1 headline\n\n\n\nNot done yet."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#write-finding-2-headline",
+    "href": "presentations/cp_sports_slides.html#write-finding-2-headline",
+    "title": "WRITE: your title",
+    "section": "WRITE: finding 2 headline",
+    "text": "WRITE: finding 2 headline\n\n\nNot done yet."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#write-finding-3-headline",
+    "href": "presentations/cp_sports_slides.html#write-finding-3-headline",
+    "title": "WRITE: your title",
+    "section": "WRITE: finding 3 headline",
+    "text": "WRITE: finding 3 headline\n\n\n\nNot done yet."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "href": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "What it shows, and its limits",
+    "text": "What it shows, and its limits\n\nThe figures show differences, not causes. Aces are linked with winning, but the data can’t show that they cause wins.\nEach surface is only one or two tournaments (clay: Roland Garros; grass: Wimbledon; hard: Australian Open and US Open), so a surface difference could also be a tournament difference.\nSmall groups: only 37 grass matches lasted 60 minutes or less, and only 27 lasted over 150 minutes.\nThe figures don’t use player rank, and the data don’t show why a match was long, such as weather delays or injuries."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#why-it-matters",
+    "href": "presentations/cp_sports_slides.html#why-it-matters",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "Why it matters",
+    "text": "Why it matters\n\nFans and broadcasters: Expect a similar match length on any surface, so a match on grass is not likely to be shorter or longer than one on clay or hard.\nPlayers and coaches: Aces are a good sign, since winners served more in most matches, but losers served more in 28% of matches, so a strong serve alone does not decide a match.\nEveryone: Age is not a useful way to guess a winner, since young and older winners are about equally common."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "href": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "Sources and AI use",
+    "text": "Sources and AI use\n\nYurko, R. (2023, May 24). WTA Grand Slam matches. SCORE Sports Data Repository. https://data.scorenetwork.org/tennis/wta-grand-slam-matches.html\nAI use: I used ChatGPT to revise my figure plans and to revise my code."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html",
+    "href": "reports/cp_sports_report.html",
+    "title": "Challenge Project: Sports Data",
+    "section": "",
+    "text": "ImportantEdit the code in the script. The report and the slides only read it.\n\n\n\nThe code lives in scripts/cp_sports.R. Your words (questions, findings, limits) live in the report and the slides. Keep the code chunks here empty: on render, each one runs the script’s code, so code typed into them is ignored. Fix the code in the script."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#questions",
+    "href": "reports/cp_sports_report.html#questions",
+    "title": "Challenge Project: Sports Data",
+    "section": "Questions",
+    "text": "Questions\n\nHow does match duration differ across hard, clay, and grass courts?\nDo match winners serve more aces than losers?\nAre match winners generally younger than the players they defeat?\n\n\nChanges from my approved proposal\n\nQ1 figure: I replaced the boxplots with bars showing the percentage of matches in each duration range, in one panel per surface. Bars with percentages are easier to read, and they let me compare surfaces fairly even though hard courts have many more matches.\nQ1 data move: instead of deleting matches with missing or zero minutes, the script turns those values into NA. The matches stay in the data, and Figure 1 leaves them out (137 matches).\nQ2 data move: the same idea. The 11 matches with missing ace counts stay in the data, and Figure 2 leaves them out.\nQ3: no change, except that I added the percentage of matches with a younger or older winner on the figure."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#data",
+    "href": "reports/cp_sports_report.html#data",
+    "title": "Challenge Project: Sports Data",
+    "section": "Data",
+    "text": "Data\nThe data are WTA Grand Slam matches from the SCORE Sports Data Repository (see Sources). One row is one women’s Grand Slam tennis match. The file has 2,413 rows.\n\nput_in_place(\"sports.csv\")\n\nsports &lt;- read_csv(\"data/sports.csv\", show_col_types = FALSE)\n\nif (looks_damaged(sports)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Never put a name, bib, team or judge column in a figure, table or\n# slide: those are private people (project page, Privacy).\nshow_columns(sports)\n\n# A tibble: 38 × 4\n   column       type      values missing\n   &lt;chr&gt;        &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 tourney_name character      4       0\n 2 surface      character      3       0\n 3 tourney_date numeric       19       0\n 4 winner_seed  character     36    1139\n 5 winner_name  character    234       0\n 6 winner_hand  character      3       0\n 7 winner_ht    numeric       33      79\n 8 winner_ioc   character     45       0\n 9 winner_age   numeric      211       0\n10 loser_seed   character     37    1755\n11 loser_name   character    317       0\n12 loser_hand   character      3       0\n13 loser_ht     numeric       34     190\n14 loser_ioc    character     49       0\n15 loser_age    numeric      231       0\n16 score        character    625       0\n17 round        character      7       0\n18 minutes      numeric      162     133\n19 w_ace        numeric       24      11\n20 w_df         numeric       19      13\n21 w_svpt       numeric      120      11\n22 w_1stIn      numeric       89      11\n23 w_1stWon     numeric       61      11\n24 w_2ndWon     numeric       36      11\n25 w_SvGms      numeric       26      10\n26 w_bpSaved    numeric       21      11\n27 w_bpFaced    numeric       26      11\n28 l_ace        numeric       20      11\n29 l_df         numeric       19      13\n30 l_svpt       numeric      122      11\n31 l_1stIn      numeric       91      11\n32 l_1stWon     numeric       64      11\n33 l_2ndWon     numeric       35      11\n34 l_SvGms      numeric       26      10\n35 l_bpSaved    numeric       23      11\n36 l_bpFaced    numeric       29      11\n37 winner_rank  numeric      210       5\n38 loser_rank   numeric      318       5\n\n\n\nData move 1\n\n# Why my question needs this:\n# Q1 compares match duration across court surfaces. Missing minutes and\n# zero-minute walkovers are not real durations, so they become NA. Durations\n# are grouped into ranges so each surface can be compared by percentage.\n\nmove1 &lt;- sports %&gt;%\n  mutate(\n    minutes_used = na_if(minutes, 0),\n    duration_group = cut(\n      minutes_used,\n      breaks = c(-Inf, 60, 90, 120, 150, Inf),\n      labels = c(\"60 or less\", \"61-90\", \"91-120\", \"121-150\", \"Over 150\")\n    )\n  )\n\nshow_change(sports, move1, group = surface)\n\nRows: 2,413 -&gt; 2,413\n# A tibble: 3 × 4\n  surface before after change\n  &lt;chr&gt;    &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 Clay       635   635      0\n2 Grass      508   508      0\n3 Hard      1270  1270      0\n\n\nWhat it does and why my question needs it: It turns missing and zero minutes into NA and sorts match length into five ranges (60 or less, 61-90, 91-120, 121-150, Over 150). Question 1 compares match length across surfaces, and a zero-minute walkover is not a real duration. 137 matches (133 missing and 4 zero) have no usable duration. They stay in the data but are left out of Figure 1, so Figure 1 uses 2,276 matches.\n\n\nData move 2\n\n# Why my question needs this:\n# Q2 asks whether winners serve more aces than losers. The ace difference\n# (winner minus loser) says, for each match, who served more aces.\nmove2 &lt;- move1 %&gt;%\n  mutate(\n    ace_diff = w_ace - l_ace,\n    ace_result = case_when(\n      ace_diff &gt; 0 ~ \"Winner served more\",\n      ace_diff == 0 ~ \"Same number\",\n      ace_diff &lt; 0 ~ \"Loser served more\"\n    ),\n    ace_result = factor(\n      ace_result,\n      levels = c(\"Winner served more\", \"Same number\", \"Loser served more\")\n    )\n  )\n\nshow_change(move1, move2, group = surface)\n\nRows: 2,413 -&gt; 2,413\n# A tibble: 3 × 4\n  surface before after change\n  &lt;chr&gt;    &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 Clay       635   635      0\n2 Grass      508   508      0\n3 Hard      1270  1270      0\n\n\nWhat it does and why my question needs it: It subtracts the loser’s aces from the winner’s aces and sorts each match into “Winner served more”, “Same number” or “Loser served more”. Question 2 asks how often winners serve more aces. 11 matches have no ace counts and are left out of Figure 2, so Figure 2 uses 2,402 matches.\n\n\nData move 3\n\n# Why my question needs this:\n# Q3 asks whether winners are younger than the players they beat. The age\n# difference (winner minus loser) is negative when the winner is younger.\n\nmove3 &lt;- move2 %&gt;%\n  mutate(age_diff = winner_age - loser_age)\n\nshow_change(move2, move3, group = surface)\n\nRows: 2,413 -&gt; 2,413\n# A tibble: 3 × 4\n  surface before after change\n  &lt;chr&gt;    &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 Clay       635   635      0\n2 Grass      508   508      0\n3 Hard      1270  1270      0\n\n\nWhat it does and why my question needs it: It subtracts the loser’s age from the winner’s age. A negative number means the winner was younger. Question 3 asks whether winners are younger than the players they beat. All 2,413 matches are used."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#figures",
+    "href": "reports/cp_sports_report.html#figures",
+    "title": "Challenge Project: Sports Data",
+    "section": "Figures",
+    "text": "Figures\n\nMost matches last 61-120 minutes on every court surface\n\n\n\n\n\n\n\n\n\nGrammar line: data: one row per match with a known duration; aesthetics: duration range → x, percentage of matches within the surface → y, surface → panels; geom: bars with percent labels; scale: y as a percent, the same in all panels; facet: surface.\nWhat it shows: On all three surfaces, about 7 in 10 matches last 61-120 minutes, and 61-90 minutes is the most common range (47% on grass, 43% on hard, 41% on clay). Hard courts have a few more long matches (121 minutes or more: 24%, compared with 21% on clay and 19% on grass). Clay has the most short matches (10% last 60 minutes or less).\n\n\nWinners served more aces than losers in most matches\n\n\n\n\n\n\n\n\n\nGrammar line: data: one row per match with ace counts; aesthetics: which player served more aces → x, percentage of matches → y; geom: bars with percent and n labels; scale: y as a percent; no facets.\nWhat it shows: The winner served more aces in 57% of matches (1,378). The loser served more in 28% (679), and the two players served the same number in 14% (345). Winners have the edge in aces, but it is not a rule.\n\n\nWinners are about as likely to be younger as older than their opponent\n\n\n\n\n\n\n\n\n\nGrammar line: data: one row per match; aesthetics: winner’s age minus loser’s age → x, number of matches → y; geom: histogram with 2-year bins, a dashed vertical line at zero and text labels; scale: x in years, negative means the winner is younger; no facets.\nWhat it shows: The winner was younger in 50% of matches and older in 50%. The histogram is centered on zero, so winners are not generally younger or older."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#integrity-audit",
+    "href": "reports/cp_sports_report.html#integrity-audit",
+    "title": "Challenge Project: Sports Data",
+    "section": "Integrity audit",
+    "text": "Integrity audit\n\n\n\n\n\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\n1\nI2, I4, I6\nUsed percentages within each surface and put n in each panel label\nHard courts have 1,266 matches and the other surfaces about 500, so counts make hard courts look higher in every range\n\n\n2\nI2, I4, D3\nLabeled each bar directly with its percent and n\nReaders can see the values without reading them off the axis\n\n\n3\nI2, I6\nAdded a dashed line at zero and labeled the younger and older shares\nThe line shows what to compare against, and the labels explain the sides\n\n\n\n\nColor check\nAll three figures use one gray color, so no color check was needed, and color is not a cue in any figure.\n\n\nBefore and after\n\n\n\n\n\n\n\n\n\n\n\nHow the change alters what a reader sees: In the earlier version, hard courts look much higher in every range only because they have more matches. With percentages within each surface, the three shapes look alike, and the labels give the exact values."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#path-b-only-if-you-chose-it",
+    "href": "reports/cp_sports_report.html#path-b-only-if-you-chose-it",
+    "title": "Challenge Project: Sports Data",
+    "section": "Path B (only if you chose it)",
+    "text": "Path B (only if you chose it)\n\nHow my new tool fits the grammar of graphics: WRITE:"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#limits",
+    "href": "reports/cp_sports_report.html#limits",
+    "title": "Challenge Project: Sports Data",
+    "section": "Limits",
+    "text": "Limits\nThese figures show differences, not causes. For example, serving more aces is linked with winning, but the data cannot show that aces cause wins. The smallest groups are the shortest and longest matches. For example, only 37 grass matches lasted 60 minutes or less, and only 27 grass matches lasted over 150 minutes, so those percentages can change a lot. The data also leave out men’s matches and other tournaments, and 137 matches have no usable duration. They cannot tell us anything about player rank, skill, or weather, which could also affect match length and winners."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#why-it-matters",
+    "href": "reports/cp_sports_report.html#why-it-matters",
+    "title": "Challenge Project: Sports Data",
+    "section": "Why it matters",
+    "text": "Why it matters\nFor fans and broadcasters, match length is similar on any surface. For players and coaches, aces are a good sign but not a guarantee, since losers served more in 28% of matches. For everyone, age is not a useful way to guess who will win."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#sources",
+    "href": "reports/cp_sports_report.html#sources",
+    "title": "Challenge Project: Sports Data",
+    "section": "Sources",
+    "text": "Sources\nYurko, R. (2023, May 24). WTA Grand Slam matches. SCORE Sports Data Repository. https://data.scorenetwork.org/tennis/wta-grand-slam-matches.html"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#acknowledgments",
+    "href": "reports/cp_sports_report.html#acknowledgments",
+    "title": "Challenge Project: Sports Data",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nNone."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#ai-use",
+    "href": "reports/cp_sports_report.html#ai-use",
+    "title": "Challenge Project: Sports Data",
+    "section": "AI use",
+    "text": "AI use\nI used ChatGPT to revise my figure plans and to revise my code."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html",
+    "href": "presentations/cp_fairness_slides.html",
+    "title": "How Education, Sex, and Race Relate to Income and Work Hours",
+    "section": "",
+    "text": "How does income vary with education level?\nHow do weekly working hours vary between men and women?\nDoes the proportion earning over $50K vary across races and between sexes?"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#most-matches-last-61-120-minutes-on-every-court-surface",
+    "href": "presentations/cp_sports_slides.html#most-matches-last-61-120-minutes-on-every-court-surface",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "Most matches last 61-120 minutes on every court surface",
+    "text": "Most matches last 61-120 minutes on every court surface"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#winners-served-more-aces-than-losers-in-most-matches",
+    "href": "presentations/cp_sports_slides.html#winners-served-more-aces-than-losers-in-most-matches",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "Winners served more aces than losers in most matches",
+    "text": "Winners served more aces than losers in most matches"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#winners-are-about-as-likely-to-be-younger-as-older-than-their-opponent",
+    "href": "presentations/cp_sports_slides.html#winners-are-about-as-likely-to-be-younger-as-older-than-their-opponent",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "Winners are about as likely to be younger as older than their opponent",
+    "text": "Winners are about as likely to be younger as older than their opponent"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits-1",
+    "href": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits-1",
+    "title": "Match Length, Aces, and Age in Women’s Grand Slam Tennis",
+    "section": "What it shows, and its limits",
+    "text": "What it shows, and its limits\nWhat it shows\n\nMatch length is similar on all three surfaces, with only slightly more long matches on hard courts.\nWinners served more aces than losers in most matches (57%), but not all.\nWinners are about as likely to be younger as older than their opponent.\nThese are differences, not causes. Aces are linked with winning, but the data can’t show that they cause wins.\nEach surface is only one or two tournaments (clay: Roland Garros; grass: Wimbledon; hard: Australian Open and US Open), so a surface difference could also be a tournament difference.\nSome groups are small: only 37 grass matches lasted 60 minutes or less, and only 27 lasted over 150 minutes.\nThe figures don’t use player rank, and the data don’t show why a match was long, such as weather delays or injuries."
   }
 ]

@@ -285,22 +285,53 @@ show_columns(sports)
 #   it).
 
 ## ---- move1 ----
-# Why my question needs this: ___
-move1 <- sports
-# Example: move1 <- sports %>% filter(...)
-# show_change(sports, move1, group = ...)
+# Why my question needs this:
+# Q1 compares match duration across court surfaces. Missing minutes and
+# zero-minute walkovers are not real durations, so they become NA. Durations
+# are grouped into ranges so each surface can be compared by percentage.
+
+move1 <- sports %>%
+  mutate(
+    minutes_used = na_if(minutes, 0),
+    duration_group = cut(
+      minutes_used,
+      breaks = c(-Inf, 60, 90, 120, 150, Inf),
+      labels = c("60 or less", "61-90", "91-120", "121-150", "Over 150")
+    )
+  )
+
+show_change(sports, move1, group = surface)
+
 
 ## ---- move2 ----
-# Why my question needs this: ___
-move2 <- move1
-# Example: move2 <- move1 %>% mutate(...)
-# show_change(move1, move2, group = ...)
+# Why my question needs this:
+# Q2 asks whether winners serve more aces than losers. The ace difference
+# (winner minus loser) says, for each match, who served more aces.
+move2 <- move1 %>%
+  mutate(
+    ace_diff = w_ace - l_ace,
+    ace_result = case_when(
+      ace_diff > 0 ~ "Winner served more",
+      ace_diff == 0 ~ "Same number",
+      ace_diff < 0 ~ "Loser served more"
+    ),
+    ace_result = factor(
+      ace_result,
+      levels = c("Winner served more", "Same number", "Loser served more")
+    )
+  )
+
+show_change(move1, move2, group = surface)
 
 ## ---- move3 ----
-# Why my question needs this: ___
-move3 <- move2
-# Example: move3 <- move2 %>% filter(...)
-# show_change(move2, move3, group = ...)
+# Why my question needs this:
+# Q3 asks whether winners are younger than the players they beat. The age
+# difference (winner minus loser) is negative when the winner is younger.
+
+move3 <- move2 %>%
+  mutate(age_diff = winner_age - loser_age)
+
+show_change(move2, move3, group = surface)
 
 ## ---- prepared ----
 # Your figures use prepared: the data after your moves (as is until then).
@@ -327,31 +358,115 @@ prepared <- move3
 # checks out of them (the report shows every color check for you).
 
 ## ---- fig1 ----
-fig1 <- NULL
+duration_rates <- prepared %>%
+  drop_na(duration_group) %>%
+  add_count(surface, name = "surface_n") %>%
+  mutate(
+    surface_label = paste0(surface, " (n = ", scales::comma(surface_n), ")")
+  ) %>%
+  count(duration_group, surface_label) %>%
+  group_by(surface_label) %>%
+  mutate(rate = n / sum(n)) %>%
+  ungroup()
+
+fig1 <- ggplot(duration_rates, aes(x = duration_group, y = rate)) +
+  geom_col() +
+  geom_text(
+    aes(label = scales::percent(rate, accuracy = 1)),
+    vjust = -0.3,
+    size = 3
+  ) +
+  facet_wrap(vars(surface_label), ncol = 3) +
+  scale_y_continuous(
+    labels = scales::percent,
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    title = "Most matches last 61-120 minutes on every court surface",
+    x = "Match duration (minutes)",
+    y = "Percentage of matches on each surface"
+  )
+
 show_plot(fig1)
 
 ## ---- fig2 ----
-fig2 <- NULL
+
+ace_rates <- prepared %>%
+  drop_na(ace_result) %>%
+  count(ace_result) %>%
+  mutate(rate = n / sum(n))
+
+fig2 <- ggplot(ace_rates, aes(x = ace_result, y = rate)) +
+  geom_col() +
+  geom_text(
+    aes(label = paste0(
+      scales::percent(rate, accuracy = 1),
+      " (n = ", scales::comma(n), ")"
+    )),
+    vjust = -0.3
+  ) +
+  scale_y_continuous(
+    labels = scales::percent,
+    expand = expansion(mult = c(0, 0.12))
+  ) +
+  labs(
+    title = "Winners served more aces than losers in most matches",
+    subtitle = paste0(
+      "Matches with ace counts: n = ", scales::comma(sum(ace_rates$n))
+    ),
+    x = "Which player served more aces",
+    y = "Percentage of matches"
+  )
+
 show_plot(fig2)
 
 ## ---- fig3 ----
-fig3 <- NULL
-show_plot(fig3)
 
-## ---- fig4 ----
-# Optional: a fourth figure, if your questions need it.
-fig4 <- NULL
-show_plot(fig4)
+age_data <- prepared %>%
+  drop_na(age_diff)
+
+younger_share <- mean(age_data$age_diff < 0)
+older_share <- mean(age_data$age_diff > 0)
+
+fig3 <- ggplot(age_data, aes(x = age_diff)) +
+  geom_histogram(binwidth = 2, boundary = 0) +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  annotate(
+    "text", x = -12, y = Inf, vjust = 2,
+    label = paste0(
+      "Winner younger: ", scales::percent(younger_share, accuracy = 1)
+    )
+  ) +
+  annotate(
+    "text", x = 12, y = Inf, vjust = 2,
+    label = paste0(
+      "Winner older: ", scales::percent(older_share, accuracy = 1)
+    )
+  ) +
+  labs(
+    title = "Winners are about as likely to be younger as older than their opponent",
+    subtitle = paste0("All matches: n = ", scales::comma(nrow(age_data))),
+    x = "Winner's age minus loser's age (years); negative = winner is younger",
+    y = "Number of matches"
+  )
+
+show_plot(fig3)
 
 ## ---- fig_before ----
 # Before and after (task 4): the earlier version of one of your figures
 # (your GP13 version counts). The report shows it beside the final one.
-fig_before <- NULL
+fig_before <- prepared %>%
+  drop_na(duration_group) %>%
+  ggplot(aes(x = duration_group)) +
+  geom_bar() +
+  facet_wrap(vars(surface), ncol = 3)
+
 show_plot(fig_before)
+
 
 ## ---- color-checks ----
 # The color check for every colored figure (the report shows it).
-for (name in c("fig1", "fig2", "fig3", "fig4")) {
+for (name in c("fig1", "fig2", "fig3")) {
   if (length(plotted_colors(get(name))) >= 2) {
     cat("\n", name, ": ", sep = "")
     print(color_check(get(name)))

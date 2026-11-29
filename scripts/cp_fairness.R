@@ -285,22 +285,55 @@ show_columns(fairness)
 #   it).
 
 ## ---- move1 ----
-# Why my question needs this: ___
-move1 <- fairness
-# Example: move1 <- fairness %>% filter(...)
-# show_change(fairness, move1, group = ...)
+# Why my question needs this:
+# Q1 compares income categories across education levels.
+# Q3 calculates the proportion earning above $50K within each race and sex group.
+
+move1 <- fairness %>%
+  mutate(
+    has_outcome = income == ">50K",
+    income_group = factor(
+      if_else(has_outcome, "Over $50K", "$50K or less"),
+      levels = c("$50K or less", "Over $50K")
+    )
+  )
+
+show_change(fairness, move1, group = education)
 
 ## ---- move2 ----
-# Why my question needs this: ___
-move2 <- move1
-# Example: move2 <- move1 %>% mutate(...)
-# show_change(move1, move2, group = ...)
+
+# Why my question needs this:
+# Q2 compares the percentage of men and women within different
+# weekly working-hour ranges. The sample sizes are included in the labels.
+
+move2 <- move1 %>%
+  add_count(sex, name = "sex_n") %>%
+  mutate(
+    sex_label = paste0(sex, " (n = ", scales::comma(sex_n), ")"),
+    hours_group = cut(
+      hours_per_week,
+      breaks = c(-Inf, 20, 40, 60, 80, Inf),
+      labels = c("20 or less", "21-40", "41-60", "61-80", "Over 80")
+    )
+  )
+
+show_change(move1, move2, group = sex)
+
 
 ## ---- move3 ----
-# Why my question needs this: ___
-move3 <- move2
-# Example: move3 <- move2 %>% filter(...)
-# show_change(move2, move3, group = ...)
+
+# Why my question needs this:
+# Q3 compares income percentages across race groups and sex.
+# The race panels include the total sample size for each race.
+
+move3 <- move2 %>%
+  mutate(panel = race) %>%
+  add_count(panel, name = "panel_n") %>%
+  mutate(
+    panel = paste0(panel, " (n = ", scales::comma(panel_n), ")")
+  )
+
+show_change(move2, move3, group = race)
 
 ## ---- prepared ----
 # Your figures use prepared: the data after your moves (as is until then).
@@ -327,31 +360,125 @@ prepared <- move3
 # checks out of them (the report shows every color check for you).
 
 ## ---- fig1 ----
-fig1 <- NULL
+
+education_income <- prepared %>%
+  count(education_num, education, income_group) %>%
+  group_by(education_num, education) %>%
+  mutate(
+    education_n = sum(n),
+    education_label = paste0(
+      education, " (n = ", scales::comma(education_n), ")"
+    )
+  ) %>%
+  ungroup()
+
+fig1 <- ggplot(
+  education_income,
+  aes(
+    x = reorder(education_label, education_num),
+    y = n,
+    fill = income_group
+  )
+) +
+  geom_col(position = "fill") +
+  coord_flip() +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_viridis_d(end = 0.8) +
+  labs(
+    title = "The share earning above $50K generally increases with education",
+    x = "Education level",
+    y = "Percentage within education level",
+    fill = "Income category"
+  )
+
 show_plot(fig1)
 
 ## ---- fig2 ----
-fig2 <- NULL
+
+hours_rates <- prepared %>%
+  count(hours_group, sex, sex_label) %>%
+  group_by(sex_label) %>%
+  mutate(rate = n / sum(n)) %>%
+  ungroup()
+
+fig2 <- ggplot(
+  hours_rates,
+  aes(x = hours_group, y = rate, fill = sex_label)
+) +
+  geom_col(position = "dodge") +
+  geom_text(
+    aes(label = paste0(
+      sex, "\n", scales::percent(rate, accuracy = 1)
+    )),
+    position = position_dodge(width = 0.9),
+    vjust = -0.3,
+    size = 2.5
+  ) +
+  scale_y_continuous(
+    labels = scales::percent,
+    expand = expansion(mult = c(0, 0.22))
+  ) +
+  scale_fill_viridis_d(end = 0.8) +
+  labs(
+    title = "Men are more likely than women to work over 40 hours per week",
+    x = "Weekly working hours",
+    y = "Percentage within each sex group",
+    fill = "Sex and total sample size"
+  )
+
 show_plot(fig2)
 
+
 ## ---- fig3 ----
-fig3 <- NULL
+race_income_rates <- prepared %>%
+  mutate(panel = race) %>%
+  add_count(panel, name = "panel_n") %>%
+  mutate(panel = paste0(panel, " (n = ", scales::comma(panel_n), ")")) %>%
+  group_by(panel, sex) %>%
+  summarize(
+    n = n(),
+    rate = mean(has_outcome),
+    .groups = "drop"
+  ) 
+
+fig3 <- ggplot(race_income_rates, aes(x = sex, y = rate)) +
+  geom_col() +
+  geom_text(
+    aes(label = scales::percent(rate, accuracy = 1)),
+    vjust = -0.3
+  ) +
+  facet_wrap(vars(panel)) +
+  scale_y_continuous(
+    labels = scales::percent,
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    title = "Income Above $50K by Sex and Race",
+    x = "Sex",
+    y = "Percentage earning above $50K"
+  )
+
 show_plot(fig3)
 
-## ---- fig4 ----
-# Optional: a fourth figure, if your questions need it.
-fig4 <- NULL
-show_plot(fig4)
 
 ## ---- fig_before ----
 # Before and after (task 4): the earlier version of one of your figures
 # (your GP13 version counts). The report shows it beside the final one.
-fig_before <- NULL
+fig_before <- ggplot(race_income_rates, aes(x = sex, y = rate)) +
+  geom_col() +
+  facet_wrap(vars(panel)) +
+  scale_y_continuous(labels = scales::percent) +
+  labs(
+    title = "Income Above $50K by Sex and Race",
+    x = "Sex",
+    y = "Percentage earning above $50K"
+  )
+
 show_plot(fig_before)
 
 ## ---- color-checks ----
 # The color check for every colored figure (the report shows it).
-for (name in c("fig1", "fig2", "fig3", "fig4")) {
+for (name in c("fig1", "fig2", "fig3")) {
   if (length(plotted_colors(get(name))) >= 2) {
     cat("\n", name, ": ", sep = "")
     print(color_check(get(name)))

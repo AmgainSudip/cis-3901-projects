@@ -1,7 +1,7 @@
 ---
 # WRITE: What is this about, and who made it? (a title that names your topic)
-title: "WRITE: your title"
-author: "Your Name"
+title: "Match Length, Aces, and Age in Women's Grand Slam Tennis"
+author: "Sudip Amgain"
 format:
   revealjs:
     embed-resources: true
@@ -10,20 +10,6 @@ execute:
   warning: false
   message: false
 ---
-
-<!--
-About 5–7 slides that show a finding (about one minute each). Copy a `##`
-block to add one. Speaker notes are public: leave them out.
-
-Edit the code in the script. The report and the slides only read it.
-- The code lives in scripts/cp_sports.R. No code is pasted here: code
-  typed into a chunk here is ignored on render (the chunk runs the
-  script's code). Fix figures in the script.
-- A figure appears by naming its chunk: copy a figure chunk below and
-  change ref.label to the chunk's name in the script (fig1 ... fig4).
-- Replace each WRITE: line with your own words, and each fig-alt with one
-  sentence on what the reader should see in YOUR figure.
--->
 
 ```{r}
 #| label: project-root
@@ -53,26 +39,29 @@ knitr::read_chunk("scripts/cp_sports.R")
 #|   - fig1
 #|   - fig2
 #|   - fig3
-#|   - fig4
-#|   - pathb
 ```
 
-## Question(s)
+## Questions
 
 <!-- Your questions, naming the outcome and the groups compared. -->
 
-WRITE: your questions.
+1. How does match duration differ across hard, clay, and grass courts?
+2. Do match winners serve more aces than losers?
+3. Are match winners generally younger than the players they defeat?
 
 ## Data
 
 <!-- Where it's from, what one row is, how many rows, what you made or
 filtered. -->
 
-WRITE: where the data are from and what one row is. My file has
-`r scales::comma(nrow(sports))` rows; after my data moves,
-`r scales::comma(nrow(prepared))`.
+- WTA Grand Slam matches, from the SCORE Sports Data Repository
+- One row is one women's Grand Slam match
+- My file has `r scales::comma(nrow(sports))` rows; after my data moves,
+  `r scales::comma(nrow(prepared))`
+- I made duration ranges, an ace result, and an age difference
+- Matches with no usable value are left out of that figure only: 137 for duration, 11 for aces
 
-## WRITE: finding 1 headline
+## Most matches last 61-120 minutes on every court surface
 
 <!-- State the finding in one sentence as this slide's heading, then the
 figure. -->
@@ -80,41 +69,40 @@ figure. -->
 ```{r}
 #| label: finding-1
 #| ref.label: fig1
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three panels, one per court surface, show bars of the percentage of matches in each duration range; the 61-90 minute bar is tallest on clay, grass and hard courts."
 ```
 
-## WRITE: finding 2 headline
+## Winners served more aces than losers in most matches
 
 ```{r}
 #| label: finding-2
 #| ref.label: fig2
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three bars show that winners served more aces in 57% of matches, both players served the same number in 14%, and losers served more in 28%."
 ```
 
-## WRITE: finding 3 headline
+## Winners are about as likely to be younger as older than their opponent
 
 <!-- Two questions? You can remove this slide. -->
 
 ```{r}
 #| label: finding-3
 #| ref.label: fig3
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "A bell-shaped histogram of age differences is centered on a dashed line at zero, with about half of the matches on each side."
 ```
 
 ## What it shows, and its limits
-
-<!-- Differences, not causes; small groups; what the data can't tell us. -->
-
-- WRITE: what the figures show (differences, not causes).
-- WRITE: which groups are small (their n), and what the data can't tell us.
+- The figures show differences, not causes. Aces are linked with winning, but the data can't show that they cause wins.
+- Each surface is only one or two tournaments (clay: Roland Garros; grass: Wimbledon; hard: Australian Open and US Open), so a surface difference could also be a tournament difference.
+- Small groups: only 37 grass matches lasted 60 minutes or less, and only 27 lasted over 150 minutes.
+- The figures don't use player rank, and the data don't show why a match was long, such as weather delays or injuries.
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the audience.
+- **Fans and broadcasters:** Expect a similar match length on any surface, so a match on grass is not likely to be shorter or longer than one on clay or hard.
+- **Players and coaches:** Aces are a good sign, since winners served more in most matches, but losers served more in 28% of matches, so a strong serve alone does not decide a match.
+- **Everyone:** Age is not a useful way to guess a winner, since young and older winners are about equally common.
 
 ## Sources and AI use
 
-<!-- Data citation, any new tool, one-line AI statement (or "none"). -->
-
-- WRITE: data citation (APA), and any new package (Path B).
-- WRITE: "AI use: I used [tool] to [what for]." or "AI use: none."
+- Yurko, R. (2023, May 24). WTA Grand Slam matches. SCORE Sports Data Repository. https://data.scorenetwork.org/tennis/wta-grand-slam-matches.html
+- AI use: I used ChatGPT to revise my figure plans and to revise my code.

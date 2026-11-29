@@ -1,7 +1,7 @@
 ---
 title: "Challenge Project: Sports Data"
 subtitle: "CIS-3901 · Challenge Project"
-author: "Your Name"
+author: "Sudip Amgain"
 date: today
 format:
   html:
@@ -49,34 +49,22 @@ knitr::read_chunk("scripts/cp_sports.R")
 #| include: false
 ```
 
-<!--
-How to use this template
-- Replace every line that starts with "WRITE:" with your own sentences.
-- Replace "Your Name" above (a first name or initials is fine: this page is
-  public).
-- Replace each fig-alt with one sentence on what the reader should see in
-  YOUR figure.
-- Change code only in the script, never here: code typed into a chunk here
-  is ignored on render (the chunk runs the script's code).
-- Render, then commit and push (project page).
--->
-
 ## Questions
-
-WRITE: your two or three questions, one sentence each, naming the outcome
-and the groups compared.
-
-1. WRITE:
-2. WRITE:
+1. How does match duration differ across hard, clay, and grass courts?
+2. Do match winners serve more aces than losers?
+3. Are match winners generally younger than the players they defeat?
 
 ### Changes from my approved proposal
-
-WRITE: one line for each change, and why; or "None".
+- Q1 figure: I replaced the boxplots with bars showing the percentage of matches in each duration range, in one panel per surface. Bars with percentages are easier to read, and they let me compare surfaces fairly even though hard courts have many more matches.
+- Q1 data move: instead of deleting matches with missing or zero minutes, the script turns those values into NA. The matches stay in the data, and Figure 1 leaves them out (137 matches).
+- Q2 data move: the same idea. The 11 matches with missing ace counts stay in the data, and Figure 2 leaves them out.
+- Q3: no change, except that I added the percentage of matches with a younger or older winner on the figure.
 
 ## Data
 
-WRITE: where the data come from (cite them in Sources), what one row is,
-and how many rows.
+The data are WTA Grand Slam matches from the SCORE Sports Data Repository
+(see Sources). One row is one women's Grand Slam tennis match. The file has
+2,413 rows.
 
 ```{r}
 #| label: data
@@ -88,17 +76,19 @@ and how many rows.
 #| label: move1
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: It converts zero-minute matches to NA and groups the remaining durations into five ranges (60 or less, 61-90, 91-120, 121-150, and Over 150). A zero-minute walkover is not a real playing duration. There are 137 matches (133 missing and 4 zero) with no usable duration. They stay in the data but are excluded from Figure 1, which uses 2,276 matches.
 
 ### Data move 2
-
-<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
 
 ```{r}
 #| label: move2
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: It subtracts the loser's aces from
+the winner's aces and sorts each match into "Winner served more", "Same
+number" or "Loser served more". Question 2 asks how often winners serve more
+aces. 11 matches have no ace counts and are left out of Figure 2, so Figure 2
+uses 2,402 matches.
 
 ### Data move 3
 
@@ -106,7 +96,10 @@ What it does and why my question needs it: WRITE:
 #| label: move3
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: It subtracts the loser's age from
+the winner's age. A negative number means the winner was younger. Question 3
+asks whether winners are younger than the players they beat. All 2,413
+matches are used.
 
 ```{r}
 #| label: prepared
@@ -115,68 +108,68 @@ What it does and why my question needs it: WRITE:
 
 ## Figures
 
-### WRITE: Figure 1 headline (the finding, in one sentence)
+### Most matches last 61-120 minutes on every court surface
 
 ```{r}
 #| label: fig1
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three panels, one per court surface, show bars of the percentage of matches in each duration range; the 61-90 minute bar is tallest on clay, grass and hard courts."
 ```
 
-Grammar line: WRITE:
+Grammar line: data: one row per match with a known duration; aesthetics:
+duration range → x, percentage of matches within the surface → y, surface →
+panels; geom: bars with percent labels; scale: y as a percent, the same in all
+panels; facet: surface.
 
-What it shows: WRITE:
+What it shows: On all three surfaces, about 7 in 10 matches last 61-120
+minutes, and 61-90 minutes is the most common range (47% on grass, 43% on
+hard, 41% on clay). Hard courts have a few more long matches (121 minutes or
+more: 24%, compared with 21% on clay and 19% on grass). Clay has the most
+short matches (10% last 60 minutes or less).
 
-### WRITE: Figure 2 headline
+### Winners served more aces than losers in most matches
 
 ```{r}
 #| label: fig2
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three bars show that winners served more aces in 57% of matches, both players served the same number in 14%, and losers served more in 28%."
 ```
 
-Grammar line: WRITE:
+Grammar line: data: one row per match with ace counts; aesthetics: which
+player served more aces → x, percentage of matches → y; geom: bars with
+percent and n labels; scale: y as a percent; no facets.
 
-What it shows: WRITE:
+What it shows: The winner served more aces in 57% of matches (1,378). The
+loser served more in 28% (679), and the two players served the same number in
+14% (345). Winners have the edge in aces, but it is not a rule.
 
-### WRITE: Figure 3 headline
+### Winners are about as likely to be younger as older than their opponent
 
 ```{r}
 #| label: fig3
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "A bell-shaped histogram of age differences is centered on a dashed line at zero, with about half of the matches on each side."
 ```
 
-Grammar line: WRITE:
+Grammar line: data: one row per match; aesthetics: winner's age minus loser's
+age → x, number of matches → y; geom: histogram with 2-year bins, a dashed
+vertical line at zero and text labels; scale: x in years, negative means the
+winner is younger; no facets.
 
-What it shows: WRITE:
+What it shows: The winner was younger in about 50% of matches and older in about 50%. In fewer than 1% of matches, both players were the same age. This suggests that winners are not generally younger or older than their opponents.
 
-### WRITE: Figure 4 headline
-
-<!-- Figure 4 is optional: delete this section if you don't use it. -->
-
-```{r}
-#| label: fig4
-#| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
-```
-
-Grammar line: WRITE:
-
-What it shows: WRITE:
 
 ## Integrity audit
 
-<!-- One row per final figure: at least two of the 14 codes (project page,
-Reference), one fix you made, and why. -->
-
 | Figure | Codes it meets (at least two) | One fix I made | Why |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 1 | I2, I4, I6 | Used percentages within each surface and put n in each panel label | Hard courts have 1,266 matches and the other surfaces about 500, so counts make hard courts look higher in every range |
+| 2 | I2, I4, D3 | Labeled each bar directly with its percent and n | Readers can see the values without reading them off the axis |
+| 3 | I2, I6 | Added a dashed line at zero and labeled the younger and older shares | The line shows what to compare against, and the labels explain the sides |
 
 ### Color check
+
+All three figures use one gray color, so no color check was needed, and color is not a cue in any figure.
 
 ```{r}
 #| label: color-checks
@@ -194,43 +187,35 @@ final version: change fig1 in ref.label below to the figure it matches. -->
 #| echo: false
 #| layout-ncol: 2
 #| fig-alt:
-#|   - "WRITE: one sentence on the earlier version"
-#|   - "WRITE: one sentence on the final version"
+#|   - "Earlier version: three panels of bars show the number of matches in each duration range, with no labels, no sample sizes and no headline."
+#|   - "Final version: the same three panels now show percentages within each surface, with percent labels, sample sizes and a headline."
 ```
 
-How the change alters what a reader sees: WRITE:
+How the change alters what a reader sees: In the earlier version, hard courts
+look much higher in every range only because they have more matches. With
+percentages within each surface, the three shapes look alike, and the labels
+give the exact values.
 
-## Path B (only if you chose it)
-
-<!-- Path A? Delete this section. -->
-
-```{r}
-#| label: pathb
-#| echo: false
-```
-
-How my new tool fits the grammar of graphics: WRITE:
 
 ## Limits
 
-WRITE: differences, not causes; small groups (with their n); what the data
-can't tell us.
+These figures show differences, not causes. For example, serving more aces is
+linked with winning, but the data cannot show that aces cause wins. The
+smallest groups are the shortest and longest matches. For example, only 37 grass matches lasted 60 minutes or less, and only 27 grass matches lasted over 150 minutes, so those percentages can change a lot. The data also leave out men's matches and other tournaments, and 137 matches have no usable duration. They cannot tell us anything about player rank, skill, or weather, which could also affect match length and winners.
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the reader.
+For fans and broadcasters, match length is similar on any surface. For players and coaches, aces are a good sign but not a guarantee, since losers served more in 28% of matches. For everyone, age is not a useful way to guess who will win.
 
 ## Sources
 
-WRITE: APA references for your dataset (its SCORE page)
-and for any new package (Path B).
+Yurko, R. (2023, May 24). *WTA Grand Slam matches*. SCORE Sports Data
+Repository. https://data.scorenetwork.org/tennis/wta-grand-slam-matches.html
 
 ## Acknowledgments
 
-WRITE: people who helped (a classmate, a tutor), or "None".
+None.
 
 ## AI use
 
-WRITE: one public line only: "AI use: I used [tool] to [what for]." or
-"AI use: none." (Your AI log and conversations go in Blackboard, never
-here: project page.)
+I used ChatGPT to revise my figure plans and to revise my code.
