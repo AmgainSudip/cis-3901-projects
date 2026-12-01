@@ -396,7 +396,7 @@ ace_rates <- prepared %>%
   count(ace_result) %>%
   mutate(rate = n / sum(n))
 
-fig2 <- ggplot(ace_rates, aes(x = ace_result, y = rate)) +
+fig2 <- ggplot(ace_rates, aes(x = ace_result, y = rate, fill = ace_result)) +
   geom_col() +
   geom_text(
     aes(label = paste0(

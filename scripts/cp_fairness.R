@@ -441,7 +441,7 @@ race_income_rates <- prepared %>%
     .groups = "drop"
   ) 
 
-fig3 <- ggplot(race_income_rates, aes(x = sex, y = rate)) +
+fig3 <- ggplot(race_income_rates, aes(x = sex, y = rate, fill = sex)) +
   geom_col() +
   geom_text(
     aes(label = scales::percent(rate, accuracy = 1)),
@@ -464,7 +464,7 @@ show_plot(fig3)
 ## ---- fig_before ----
 # Before and after (task 4): the earlier version of one of your figures
 # (your GP13 version counts). The report shows it beside the final one.
-fig_before <- ggplot(race_income_rates, aes(x = sex, y = rate)) +
+fig_before <- ggplot(race_income_rates, aes(x = sex, y = rate, fill = sex)) +
   geom_col() +
   facet_wrap(vars(panel)) +
   scale_y_continuous(labels = scales::percent) +

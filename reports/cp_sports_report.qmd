@@ -169,8 +169,6 @@ What it shows: The winner was younger in about 50% of matches and older in about
 
 ### Color check
 
-All three figures use one gray color, so no color check was needed, and color is not a cue in any figure.
-
 ```{r}
 #| label: color-checks
 #| echo: false
